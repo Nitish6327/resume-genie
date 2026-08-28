@@ -1,0 +1,455 @@
+.interview-page {
+  width: 100%;
+  min-height: 100vh;
+  box-sizing: border-box;
+
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr) 260px;
+  align-items: start;
+  gap: 25px;
+
+  padding: 35px;
+
+  background: #05070c;
+  color: #ffffff;
+
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+/* ================================= */
+/* SHARED LABEL                       */
+/* ================================= */
+
+.sidebar-label {
+  display: block;
+  margin: 0 0 12px;
+  color: #5b6470;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+/* ================================= */
+/* LEFT SIDEBAR */
+/* ================================= */
+
+.interview-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 0;
+}
+
+.interview-sidebar button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  width: 100%;
+  padding: 12px 14px;
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  background: transparent;
+  color: #8d99aa;
+
+  text-align: left;
+  font-size: 14px;
+  font-weight: 500;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.interview-sidebar .nav-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  font-size: 13px;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.interview-sidebar button:hover {
+  background: #12141c;
+  color: #ffffff;
+}
+
+.interview-sidebar button.active {
+  background: linear-gradient(135deg, rgba(255, 45, 120, 0.18), rgba(255, 45, 120, 0.05));
+  color: #ff5c96;
+  border-color: rgba(255, 61, 129, 0.35);
+  font-weight: 600;
+}
+
+/* ================================= */
+/* MAIN CONTENT */
+/* ================================= */
+
+.interview-content {
+  width: 100%;
+  min-width: 0;
+}
+
+/* ================================= */
+/* SECTION HEADER */
+/* ================================= */
+
+.content-section {
+  width: 100%;
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.section-icon {
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  background: rgba(255, 61, 129, 0.12);
+  border: 1px solid rgba(255, 61, 129, 0.3);
+  border-radius: 9px;
+
+  color: #ff3d81;
+  font-size: 16px;
+}
+
+.section-header h1 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 650;
+}
+
+.section-badge {
+  padding: 4px 10px;
+  background: #12141c;
+  border: 1px solid #262b36;
+  border-radius: 20px;
+  color: #8d99aa;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.section-header p {
+  margin: 5px 0 0;
+  color: #788598;
+  font-size: 13px;
+}
+
+.section-divider {
+  border: none;
+  border-top: 1px solid #1c1f29;
+  margin: 0 0 26px;
+}
+
+/* ================================= */
+/* QUESTION CARD */
+/* ================================= */
+
+.question-card {
+  width: 100%;
+  box-sizing: border-box;
+
+  margin-bottom: 18px;
+  padding: 24px;
+
+  background: #0d0f16;
+  border: 1px solid #1c1f29;
+  border-radius: 13px;
+
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.question-card:hover {
+  border-color: rgba(255, 61, 129, 0.3);
+  transform: translateY(-1px);
+}
+
+.question-number {
+  margin-bottom: 12px;
+  color: #ff3d81;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.question-card h2 {
+  margin: 0;
+  color: #f4f7fb;
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.intention {
+  margin-top: 20px;
+  padding: 16px;
+  background: #0a0b11;
+  border-left: 3px solid #ff3d81;
+  border-radius: 7px;
+}
+
+.intention h3,
+.answer h3 {
+  margin: 0 0 8px;
+  color: #dfe6f0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.intention p,
+.answer p {
+  margin: 0;
+  color: #8d99aa;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.answer {
+  margin-top: 15px;
+  padding: 16px;
+  background: #0a0b11;
+  border: 1px solid #171a22;
+  border-radius: 7px;
+}
+
+/* ================================= */
+/* ROADMAP TIMELINE */
+/* ================================= */
+
+.roadmap-timeline {
+  position: relative;
+  padding-left: 26px;
+}
+
+.roadmap-timeline::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: linear-gradient(180deg, #ff3d81, rgba(255, 61, 129, 0.15));
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -26px;
+  top: 4px;
+
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+
+  background: #05070c;
+  border: 2px solid #ff3d81;
+}
+
+.timeline-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.day-badge {
+  padding: 4px 10px;
+  background: rgba(255, 61, 129, 0.15);
+  border: 1px solid rgba(255, 61, 129, 0.35);
+  border-radius: 20px;
+  color: #ff5c96;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.timeline-header h3 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.timeline-body ul {
+  margin: 0;
+  padding-left: 18px;
+  color: #8d99aa;
+  font-size: 13.5px;
+  line-height: 1.8;
+}
+
+.timeline-body li {
+  margin-bottom: 4px;
+}
+
+/* ================================= */
+/* RIGHT SIDEBAR */
+/* ================================= */
+
+.skill-sidebar {
+  padding: 0;
+}
+
+.score-circle-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.score-circle {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+}
+
+.score-circle-inner {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+
+  background: #05070c;
+
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px;
+}
+
+.score-circle-inner strong {
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.score-circle-inner span {
+  color: #778396;
+  font-size: 14px;
+}
+
+.score-caption {
+  margin: 0 0 30px;
+  text-align: center;
+  color: #7f8b9d;
+  font-size: 13px;
+}
+
+.skill-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skill-pill {
+  display: block;
+  width: fit-content;
+
+  padding: 8px 14px;
+  border-radius: 20px;
+
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.skill-pill.high {
+  background: rgba(255, 61, 97, 0.14);
+  border: 1px solid rgba(255, 61, 97, 0.35);
+  color: #ff6b83;
+}
+
+.skill-pill.medium {
+  background: rgba(255, 159, 67, 0.14);
+  border: 1px solid rgba(255, 159, 67, 0.35);
+  color: #ffb066;
+}
+
+.skill-pill.low {
+  background: rgba(34, 197, 94, 0.14);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  color: #4ade80;
+}
+
+/* ================================= */
+/* RESPONSIVE */
+/* ================================= */
+
+@media (max-width: 1000px) {
+  .interview-page {
+    grid-template-columns: 190px minmax(0, 1fr);
+  }
+
+  .skill-sidebar {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .interview-page {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .interview-sidebar {
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 0;
+    gap: 8px;
+  }
+
+  .sidebar-label {
+    display: none;
+  }
+
+  .interview-sidebar button {
+    width: auto;
+    white-space: nowrap;
+  }
+
+  .question-card {
+    padding: 18px;
+  }
+
+  .section-header h1 {
+    font-size: 20px;
+    flex-wrap: wrap;
+  }
+}

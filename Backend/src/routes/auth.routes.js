@@ -1,0 +1,15 @@
+const {Router}= require('express');
+const authRouter =Router();
+const authController=require('../controllers/auth.controller.js');
+
+const authMiddleware=require('../middlewares/auth.middleware.js');
+console.log(authMiddleware);
+authRouter.post('/register',authController.registerUserController);
+authRouter.post('/login',authController.loginUserController);
+
+authRouter.get("/logout",authController.logoutUserController);
+authRouter.get("/get-me",authMiddleware.authUser,authController.getMeController);
+
+
+
+module.exports=authRouter;
