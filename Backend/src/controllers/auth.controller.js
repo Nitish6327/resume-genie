@@ -3,6 +3,13 @@ const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const tokenBlacklistModel = require('../models/blacklist.model');
 
+const cookieOptions = {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production", // only send cookie over HTTPS in production
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax", // "none" required for cross-domain cookies in production
+    maxAge: 24 * 60 * 60 * 1000 // 1 day, matches JWT expiry
+};
+
 async function registerUserController(req, res) {
     const { username, email, password } = req.body;
 
@@ -17,15 +24,24 @@ async function registerUserController(req, res) {
 
     const hashedPassword = await bcrypt.hash(password, 10);
     const newUser = new userModel({ username, email, password: hashedPassword });
-    await newUser.save(); // <-- this was missing, user is now actually saved to DB
+    await newUser.save();
 
     const token = jwt.sign(
-        { userId: newUser._id },
+        { id: newUser._id, username: newUser.username },
         process.env.JWT_SECRET,
         { expiresIn: '1d' }
     );
 
-    return res.status(201).json({ message: "User registered successfully", token });
+    res.cookie("token", token, cookieOptions);
+
+    return res.status(201).json({
+        message: "User registered successfully",
+        user: {
+            id: newUser._id,
+            username: newUser.username,
+            email: newUser.email
+        }
+    });
 }
 
 async function loginUserController(req, res) {
@@ -47,7 +63,7 @@ async function loginUserController(req, res) {
         { expiresIn: '1d' }
     );
 
-    res.cookie("token", token);
+    res.cookie("token", token, cookieOptions);
 
     return res.status(200).json({
         message: "Login successful",
@@ -60,19 +76,19 @@ async function loginUserController(req, res) {
 }
 
 async function logoutUserController(req, res) {
-    const token=req.cookies.token;
+    const token = req.cookies.token;
     if (token) {
         await tokenBlacklistModel.create({ token });
     }
-    res.clearCookie("token");
+    res.clearCookie("token", cookieOptions);
     return res.status(200).json({ message: "Logout successful" });
 }
 
 async function getMeController(req, res) {
-    const user=await userModel.findById(req.user.id);
+    const user = await userModel.findById(req.user.id);
     res.status(200).json({
-        message:"User details fetched successfully",
-       user: {
+        message: "User details fetched successfully",
+        user: {
             id: user._id,
             username: user.username,
             email: user.email
@@ -80,4 +96,4 @@ async function getMeController(req, res) {
     });
 }
 
-module.exports = { registerUserController, loginUserController, logoutUserController,getMeController };
+module.exports = { registerUserController, loginUserController, logoutUserController, getMeController };
