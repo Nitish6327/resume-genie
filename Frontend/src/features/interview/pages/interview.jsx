@@ -29,7 +29,7 @@ const Interview = () => {
     }
   }, [interviewId, getReportById]);
 
-  const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
+  const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
   const handleDownloadResume = async () => {
     if (!interviewId || downloadingResume) return;

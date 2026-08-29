@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 const api = axios.create({
-    baseURL: 'http://localhost:3000',
+    baseURL: import.meta.env.VITE_API_BASE_URL,
     withCredentials: true,
 })
 
@@ -17,15 +17,12 @@ export const getInterviewReport = async ({ jobDescription, selfDescription, resu
         }
     })
 
-    // ✅ FIX: handle either a wrapped or unwrapped response shape
     return response.data.interviewReport ?? response.data
 }
 
 export const getInterviewReportById = async (interviewId) => {
     const response = await api.get(`/api/interview/report/${interviewId}`)
 
-    // ✅ FIX: unwrap the same way as getInterviewReport, in case this endpoint
-    // wraps the report differently (e.g. { interviewReport: {...} } vs raw object)
     return response.data.interviewReport ?? response.data
 }
 
